@@ -50,6 +50,7 @@ window.onload = function () {
     function createContextMenu(e, options) {
         const menuEl = document.createElement("ul");
         menuEl.classList.add("context-menu");
+        menuEl.style.display = "block";
         menuEl.style.position = "absolute";
         menuEl.style.top = e.pageY + "px";
         menuEl.style.left = e.pageX + "px";
@@ -61,6 +62,15 @@ window.onload = function () {
         options.forEach(option => {
             const liEl = document.createElement("li");
             liEl.textContent = option;
+            liEl.style.cursor = "pointer";
+            
+            liEl.addEventListener("mouseover", function (e) {
+                e.target.style.backgroundColor = "white";
+            });
+            liEl.addEventListener("mouseout", function (e) {
+                e.target.style.backgroundColor = "lightgray";
+            });
+
             menuEl.append(liEl);
         })
 
