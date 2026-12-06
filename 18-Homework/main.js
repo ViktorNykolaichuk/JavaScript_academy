@@ -1,0 +1,96 @@
+window.onload = function () {
+    // Форма з вибором улюбленого кольору:
+    // Створіть форму з декількома радіокнопками, кожна з яких представляє різний колір (наприклад, червоний, зелений, синій).
+    // Використовуйте подію onchange для кожної радіокнопки, щоб змінювати колір фону сторінки відповідно до вибору користувача.
+
+    const colorForm = document.querySelector(".favoriteColor");
+    const colorResult = document.querySelector(".favoriteColorSpan");
+
+    const [...colors] = document.querySelectorAll("input[name='color']");
+
+    colorForm.addEventListener("change", () => {
+        let selectColor = "";
+        for (const color of colors) {
+            if (color.checked) {
+                selectColor = color.value;
+
+                break;
+            }
+        }
+        colorResult.innerText = selectColor ? `${selectColor}` : `Choose color`;
+        document.body.style.backgroundColor = selectColor;
+    });
+
+    // Форма для вибору хобі з чекбоксами:
+    // Створіть чекбокси для різних хобі (наприклад, читання, спорт, музика).
+    // Встановіть обробник події onchange для кожного чекбоксу, щоб відображати список вибраних хобі у текстовому елементі під формою.
+    const hobbieResult = document.querySelector(".resultHobbies");
+    const hobbies = document.querySelectorAll("input[name='hobbie']");
+
+    function showHobbies() {
+        hobbieResult.innerHTML = "";
+        hobbies.forEach((h) => {
+            if (h.checked) {
+                const p = document.createElement("p");
+                p.innerText = h.value;
+                hobbieResult.appendChild(p);
+            }
+        });
+    }
+    hobbies.forEach((h) => h.addEventListener("change", showHobbies));
+
+    // Форма з вибором країни із випадаючого списку:
+    // Створіть випадаючий список з назвами країн.
+    // Використовуйте подію onchange для випадаючого списку, щоб виводити інформацію про вибрану країну, таку як столиця або населення, в іншому елементі на сторінці.
+    const countryForm = document.querySelector(".countryes");
+    const countryInform = document.querySelector(".countryInformation");
+
+    countryForm.addEventListener("change", function () {
+        countryInform.innerHTML = "";
+        let description = document.createElement("p");
+        description.innerText = countryInformation(this.value);
+        countryInform.appendChild(description);
+    });
+
+    function countryInformation(country) {
+        switch (country) {
+            case "ukraine":
+                return "Столиця: Київ. Населення: близько 28,5 – 33 млн осіб.";
+            case "argentina":
+                return "Столиця: Буенос-Айрес. Населення: близько 46 млн осіб.";
+            case "tunis":
+                return "Столиця: Туніс. Населення: близько 12,4 млн осіб.";
+            case "morocco":
+                return "Столиця: Рабат. Населення: близько 38,8 млн осіб.";
+
+            default:
+                return "";
+        }
+    }
+
+    // Форма для оцінювання якості обслуговування:
+    // Створіть групу радіокнопок для оцінки від 1 до 5.
+    // Додайте обробник події onchange для виявлення вибору користувача, а потім виведіть відповідне повідомлення (наприклад, "Дякуємо за вашу оцінку!").
+    const rateAppEl = document.querySelector(".rateApp");
+    const rateAppSpan = document.querySelector(".rateAppSpan");
+    rateAppEl.addEventListener("change", function (e) {
+        rateAppSpan.innerText = answerToRate(e.target.value);
+    });
+
+    function answerToRate(rate) {
+
+        switch (rate) {
+            case "5":
+            case "4":
+                return "Дякуємо за високу оцінку!";
+            case "3":
+                return "Дякуємо за оцінку!";
+            case "2":
+            case "1":
+                return "Напишіть, будь ласка, детальніше що саме Вам не сподобалось?";
+            default:
+                break;
+        }
+    }
+
+}

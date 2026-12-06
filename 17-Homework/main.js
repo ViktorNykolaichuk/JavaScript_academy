@@ -59,7 +59,8 @@ window.onload = function () {
         const removeButton = document.createElement("button");
         removeButton.textContent = "Remove";
         removeButton.classList.add("btn", "btn-info", "btn-sm", "ms-auto", "flex-shrink-0");
-
+        removeButton.type = "button";
+        
         removeButton.addEventListener("click", () => {
             liItem.remove();
         });
