@@ -93,4 +93,56 @@ window.onload = function () {
         }
     }
 
+    // Додаткове завдання:
+    // Створіть форму замовлення піци де в селекті є назва, за допомогою радіобатонів вибирається розмір, а за допогою чекбоксів додаткова начинка.
+    // При зміні в формі треба рахувати ціну.
+    // Кожний розмір +50 до ціни кожна додаткова вибрана начинка +25 до ціни.
+
+    const pizzaName = document.querySelector(".pizzaName");
+    const pizzaSize = document.querySelector(".pizzaSize");
+    const pizzaTopping = document.querySelector(".pizzaTopping");
+    const toppings = document.querySelectorAll("input[name='topping']");
+    const sizes = document.querySelectorAll("input[name='size']");
+    const yourOrder = document.querySelector(".order");
+    const yourPrice = document.querySelector(".price");
+
+    function updateOrder() {
+        const selected = pizzaName.selectedOptions[0];
+        const pizzaPrice = Number(selected.value);
+        const pizzaTitle = selected.id;
+
+        let sizePrice = 0;
+        let sizeTitle = "";
+        sizes.forEach((s) => {
+            if (s.checked) {
+                sizePrice = Number(s.value);
+                sizeTitle = s.nextElementSibling.innerText;
+            }
+        });
+
+        let toppingPrice = 0;
+        const toppingNames = [];
+        toppings.forEach((t) => {
+            if (t.checked) {
+                toppingPrice += Number(t.value);
+                toppingNames.push(t.id);
+            }
+        });
+
+        if (!pizzaTitle) {
+            yourOrder.innerText = "";
+            yourPrice.innerText = "";
+            return;
+        }
+
+        let text = ` ${sizeTitle} ${pizzaTitle}`;
+        if (toppingNames.length) {
+            text += `, with extra: ${toppingNames.join(", ")}.`;
+        }
+        yourOrder.innerText = text;
+        yourPrice.innerText = `${pizzaPrice+sizePrice+toppingPrice} UAH`;
+    }
+    pizzaName.addEventListener("change", updateOrder);
+    pizzaSize.addEventListener("change", updateOrder);
+    pizzaTopping.addEventListener("change", updateOrder);
 }
