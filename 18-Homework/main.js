@@ -39,6 +39,17 @@ window.onload = function () {
     }
     hobbies.forEach((h) => h.addEventListener("change", showHobbies));
 
+    // Рішення лектора
+    // const [...hobbyCheckboxes] = document.querySelectorAll('input[name="hobby"]');
+    // const selectedHobbyEl = document.querySelector('#selectedHobby');
+    // hobbyCheckboxes.forEach(checkbox => {
+    //     checkbox.addEventListener('change', function () {
+    //         const checkedHobbies = hobbyCheckboxes.filter(i => i.checked).map(i => i.value);
+    //         selectedHobbyEl.textContent = `Вибранно такі хоббі ${checkedHobbies.join(', ')}`;
+    //     });
+
+    // });
+
     // Форма з вибором країни із випадаючого списку:
     // Створіть випадаючий список з назвами країн.
     // Використовуйте подію onchange для випадаючого списку, щоб виводити інформацію про вибрану країну, таку як столиця або населення, в іншому елементі на сторінці.
@@ -92,6 +103,14 @@ window.onload = function () {
                 break;
         }
     }
+    // Рішення лектора
+    // const [...radioButtonsEl] = document.querySelectorAll('input[name="raiting"]');
+    // const resultEl = document.querySelector('#ratingResult');
+    // radioButtonsEl.forEach(radioEl => {
+    //     radioEl.addEventListener('change', function () {
+    //         resultEl.textContent = `Рейтинг товару за вашою оцінкою ${this.value}`;
+    //     });
+    // })
 
     // Додаткове завдання:
     // Створіть форму замовлення піци де в селекті є назва, за допомогою радіобатонів вибирається розмір, а за допогою чекбоксів додаткова начинка.
@@ -140,7 +159,7 @@ window.onload = function () {
             text += `, with extra: ${toppingNames.join(", ")}.`;
         }
         yourOrder.innerText = text;
-        yourPrice.innerText = `${pizzaPrice+sizePrice+toppingPrice} UAH`;
+        yourPrice.innerText = `${pizzaPrice + sizePrice + toppingPrice} UAH`;
     }
     pizzaName.addEventListener("change", updateOrder);
     pizzaSize.addEventListener("change", updateOrder);
