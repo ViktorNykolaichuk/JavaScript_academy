@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --backgroundColor: lightgray;
+  --color-black: black;
+  --color-1: tomato;
+  --color-2: gold;
+  --color-3: skyblue;
+  --color-4: plum;
+}
+
+body {
+  margin: 0;
+  background-color: var(--backgroundColor);
+}
+
+.timer {
+  width: 400px;
+  margin: 40px auto;
+  padding: 32px;
+  background-color: #1e1e1e;
+  border: 3px solid #353535;
+  border-radius: 16px;
+  box-shadow: 0px 0px 2px 2px #00000033;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.timer-ring {
+  width: 260px;
+  height: 260px;
+  border: 6px solid #FBA421;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.timer-display {
+  color: white;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.timer-actions {
+  display: flex;
+  gap: 32px;
+}
+
+.btn {
+  padding: 8px 12px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-size: 36px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-start {
+  background-color: #f5a623;
+  color: black;
+}
+
+.btn-reset {
+  background-color: transparent;
+  border-color: white;
+  color: white;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
