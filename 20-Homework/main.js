@@ -1,11 +1,13 @@
 window.onload = function () {
     // Напишіть функцію, яка приймає повідомлення та час у мілісекундах як аргументи, і виводить це повідомлення у консоль після зазначеного часу.
-    function logMessege(messege, time) {
+    function logMessage(message, time) {
         function logMes() {
-            console.log(messege);
+            console.log(message);
         }
         setTimeout(logMes, time);
     }
+
+    logMessage("Hello", 1000);
 
     // Створіть кнопку яка при натисканні запускає таймер, який виводить збільшення лічильника кожну секунду. Коли лічильник досягне 10, автоматично зупиніть таймер.
     const timerBtn = document.querySelector(".timer-button");
@@ -22,7 +24,7 @@ window.onload = function () {
     }
     function startCount() {
         timerBtn.removeEventListener("click", startCount);
-        setInterval(count, 1000);
+        counterId = setInterval(count, 1000);
     }
     timerBtn.addEventListener("click", startCount);
 
