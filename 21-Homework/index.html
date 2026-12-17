@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="main.js"></script>
+</head>
+
+<body>
+    <section>
+        <label for="userInput" class="form-label">Enter the text:</label>
+        <input type="text" id="userInput" class="t1-text">
+        <button class="save-button">
+            Save text
+        </button>
+        <p class="save-answer"></p>
+        <button class="show-button">
+            Show saved text
+        </button>
+        <p class="show-answer"></p>
+    </section>
+    <hr>
+    <section>
+        <h1>Page settings</h1>
+
+        <form id="settingsForm">
+            <label>Background color:
+                <input type="color" name="bgColor" value="#ffffff">
+            </label>
+
+            <br>
+
+            <label>TextColor:
+                <input type="color" name="textColor" value="#000000">
+            </label>
+
+            <br>
+
+            <label>Font size:
+                <select name="fontSize">
+                    <option value="14px">Small</option>
+                    <option value="16px" selected>Medium</option>
+                    <option value="20px">Big</option>
+                </select>
+            </label>
+
+            <br><br>
+
+            <button type="submit">Save</button>
+            <button type="button" id="resetBtn">Reset</button>
+        </form>
+
+        <p id="message"></p>
+    </section>
+    <section>
+        <h1>Task list</h1>
+
+        <input type="text" id="taskInput" placeholder="New task">
+        <button type="button" id="addButton">Add</button>
+
+        <ul id="taskList"></ul>
+    </section>
+</body>
+
+</html>

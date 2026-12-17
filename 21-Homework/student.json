@@ -1,0 +1,15 @@
+{
+  "name": "Viktor",
+  "age": 29,
+  "isStudent": true,
+  "skills": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "address": {
+    "city": "Zhytomyr",
+    "country": "Ukraine"
+  },
+  "job": null
+}
